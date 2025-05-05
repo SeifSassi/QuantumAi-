@@ -1,0 +1,173 @@
+$gold: #D4AF37;
+$dark-grey: #1a1a1a;
+$black: #0a0a0a;
+
+.navbar {
+  background: $black;
+  padding: 1rem 2.5%;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  width: 85%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5),
+  0 0 15px rgba($gold, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba($gold, 0.1), transparent);
+    animation: metallic-shine 4s infinite linear;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $gold;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    svg {
+      width: 40px;
+      height: 40px;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: rotate(-15deg);
+      }
+
+      image {
+        filter: drop-shadow(0 0 2px rgba($gold, 0.5));
+      }
+    }
+
+    span {
+      font-family: 'IBM Plex Mono', monospace;
+      text-shadow: 0 0 8px rgba($gold, 0.3);
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+
+    a {
+      color: rgba(255,255,255,0.8);
+      font-family: 'IBM Plex Mono', monospace;
+      text-decoration: none;
+      position: relative;
+      padding: 0.5rem;
+      transition: all 0.3s ease;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: $gold;
+        transition: all 0.7s ease;
+      }
+
+      &:hover {
+        color: $gold;
+
+        &::after {
+          width: 100%;
+          left: 0;
+        }
+      }
+    }
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 1rem;
+
+    button {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.8s ease;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba($gold, 0.3), transparent);
+        transition: 0.7s;
+      }
+
+      &:hover::before {
+        left: 100%;
+      }
+    }
+
+    .login-btn {
+      background: transparent;
+      color: $gold;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      border: 2px solid $gold;
+      &:hover {
+        background: rgba($gold, 0.1);
+      }
+    }
+
+    .download-btn {
+      background: $gold;
+      color: $black;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .windows-icon {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+    }
+  }
+}
+
+@keyframes metallic-shine {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    width: 95%;
+    top: 10px;
+    padding: 1rem 5%;
+
+    .nav-links {
+      gap: 1rem;
+    }
+
+    .nav-buttons button {
+      padding: 0.6rem 1rem;
+    }
+  }
+}

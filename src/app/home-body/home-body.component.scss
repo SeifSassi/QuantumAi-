@@ -1,0 +1,379 @@
+$gold: #D4AF37;
+$dark-grey: #1a1a1a;
+$black: #0a0a0a;
+$animation-curve: cubic-bezier(0.4, 0, 0.2, 1);
+
+.hero {
+  //background: linear-gradient(145deg, $black 0%, $dark-grey 100%);
+  padding: 8rem 5%;
+  max-width: 85%;
+  margin: 0 auto;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5),
+  0 0 15px rgba($gold, 0.2);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    //background: linear-gradient(45deg, transparent, rgba($gold, 0.1), transparent);
+    animation: metallic-shine 4s infinite linear;
+    opacity: 0.4;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 72px;
+  color: $gold;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 20px rgba($gold, 0.3);
+  animation: title-glow 2s ease-in-out infinite alternate;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: $gold;
+    margin: 1.5rem auto;
+    opacity: 0;
+    animation: line-reveal 1s 0.5s forwards;
+  }
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.8);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 25px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: subtitle-reveal 1s 0.8s forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.download-btn {
+  padding: 1.2rem 1.2rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s $animation-curve;
+  transform-style: preserve-3d;
+
+  .btn-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.4s ease;
+  }
+
+  .btn-background {
+    position: absolute;
+    inset: 0;
+    background: rgba($gold, 0.1);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px rgba($gold, 0.3);
+
+    .btn-text {
+      transform: translateY(-2px);
+
+    }
+
+    .btn-background {
+      opacity: 1;
+    }
+  }
+
+  &:active {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  &.windows {
+    background: linear-gradient(135deg, $gold 0%, darken($gold, 8%) 100%);
+    color: $black;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .hover-glow {
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle at 50% 0%, rgba($gold, 0.4) 0%, transparent 60%);
+      animation: button-float 3s ease-in-out infinite;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    &:hover .hover-glow {
+      opacity: 1;
+    }
+
+    .windows-icon {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 2px 4px rgba($black, 0.2));
+      transition: transform 0.4s ease;
+    }
+
+    &:hover .windows-icon {
+      transform: rotate(-15deg) scale(1.1);
+    }
+  }
+
+  &.all {
+    background: transparent;
+    color: $gold;
+    border: 2px solid rgba($gold, 0.3);
+
+    .hover-border {
+      position: absolute;
+      inset: 0;
+      border: 2px solid $gold;
+      border-radius: 12px;
+      opacity: 0;
+      animation: border-pulse 2s infinite;
+      transition: opacity 0.4s ease;
+    }
+
+    &:hover {
+      background: rgba($gold, 0.05);
+      border-color: transparent;
+
+      .hover-border {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+
+@keyframes button-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes border-pulse {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  100% { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+}
+
+@keyframes title-glow {
+  from { text-shadow: 0 0 20px rgba($gold, 0.3); }
+  to { text-shadow: 0 0 30px rgba($gold, 0.5); }
+}
+
+@keyframes line-reveal {
+  to {
+    opacity: 1;
+    width: 120px;
+  }
+}
+
+@keyframes subtitle-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feature-section {
+  text-align: center;
+  padding: 4rem 5% 2rem;
+  margin-top: 2rem;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 2px;
+    background: rgba($gold, 0.3);
+    margin: 0 auto 2rem;
+  }
+}
+
+.feature-heading {
+  font-size: 50px;
+  color: $gold;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 15px rgba($gold, 0.2);
+  letter-spacing: -0.5px;
+  transition: transform 0.4s $animation-curve;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+.feature-description {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    color: rgba($gold, 0.5);
+    font-size: 1.4em;
+    position: absolute;
+  }
+
+  &::before {
+    left: -1.2rem;
+    top: -0.2rem;
+  }
+
+  &::after {
+    right: -1.2rem;
+    bottom: -0.5rem;
+  }
+
+}
+
+.hero.video-section {
+  position: relative;
+  max-width: 75%; // Reduce from 85% (original hero width)
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 4rem 5% 0rem;
+  margin-top: 2rem;
+  overflow: visible;
+
+  &::before {
+    display: none;
+  }
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  z-index: 2;
+
+  .autoplay-video {
+    width: 100%;
+    height: auto;
+    border-radius: 12px 12px 0 0;
+    //box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4),
+    //0 0 20px rgba($gold, 0.1);
+    opacity: 0;
+    transform: scale(1.5); // Scale down video
+    transform-origin: bottom center;
+    margin-bottom: -3.2%;
+    //transition: all 0.8s $animation-curve;
+
+    &.visible {
+      opacity: 1;
+      transform: translateY(0) scale(0.95);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    max-width: 95%;
+    padding: 4rem 5% 8rem;
+    margin-top: 20px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .download-btn {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-section {
+    padding: 3rem 5% 1rem;
+    margin-top: 1rem;
+
+    &::before {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .feature-heading {
+    font-size: 2rem;
+  }
+
+  .feature-description {
+    font-size: 1rem;
+    padding: 0 1rem;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .hero.video-section {
+    padding-bottom: 0;
+    min-height: 80vh;
+
+    .autoplay-video {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+      transform: translateY(30px) scale(0.98);
+
+      &.visible {
+        transform: translateY(0) scale(0.98);
+      }
+    }
+  }
+
+  .video-container {
+    max-width: 95%;
+    padding: 10px 10px 0;
+  }
+}
+

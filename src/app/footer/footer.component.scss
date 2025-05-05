@@ -1,0 +1,297 @@
+$gold: #D4AF37;
+$dark-grey: #1a1a1a;
+$black: #0a0a0a;
+$animation-curve: cubic-bezier(0.4, 0, 0.2, 1);
+
+.footer {
+  background: linear-gradient(145deg, $black 0%, darken($dark-grey, 2%) 100%);
+  padding: 4rem 5% 2rem;
+  position: relative;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  z-index: 100;
+  margin-top: auto;
+  overflow: hidden;
+  border-top: 1px solid rgba($gold, 0.15);
+
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba($gold, 0.05), transparent);
+    animation: metallic-shine 20s infinite linear;
+    opacity: 0.7;
+  }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-brand {
+  position: relative;
+  z-index: 2;
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    perspective: 1000px;
+
+    svg {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 0 5px rgba($gold, 0.3));
+      transition: all 0.4s $animation-curve;
+
+      &:hover {
+        transform: rotate(-15deg) scale(1.1);
+        filter: drop-shadow(0 0 8px rgba($gold, 0.5));
+      }
+
+      image {
+        filter: brightness(1.1) saturate(1.2);
+      }
+    }
+
+    span {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: $gold;
+      text-shadow: 0 0 10px rgba($gold, 0.3);
+      letter-spacing: -0.5px;
+      background: linear-gradient(45deg, $gold 0%, lighten($gold, 15%) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  .tagline {
+    color: rgba(white, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-left: 1rem;
+    border-left: 2px solid rgba($gold, 0.3);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+
+    .social-icon {
+      svg {
+        width: 24px;
+        height: 24px;
+        fill: rgba(white, 0.7);
+        transition: all 0.3s $animation-curve;
+        filter: drop-shadow(0 2px 4px rgba($black, 0.2));
+
+        &:hover {
+          fill: $gold;
+          transform: translateY(-3px) scale(1.1);
+          filter: drop-shadow(0 0 8px rgba($gold, 0.4));
+        }
+      }
+    }
+  }
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+
+  .link-group {
+    .group-title {
+      color: $gold;
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background: $gold;
+        border-radius: 2px;
+      }
+    }
+
+    .footer-link {
+      display: block;
+      color: rgba(white, 0.7);
+      text-decoration: none;
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 0.5rem;
+      transition: all 0.3s $animation-curve;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 0;
+        background: $gold;
+        transition: height 0.3s $animation-curve;
+      }
+
+      &:hover {
+        color: $gold;
+        padding-left: 1rem;
+
+        &::before {
+          height: 60%;
+        }
+      }
+    }
+  }
+}
+
+.newsletter-section {
+  .newsletter-title {
+    color: $gold;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .newsletter-form {
+    position: relative;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 1rem;
+    background: rgba(white, 0.05);
+    border: 1px solid rgba($gold, 0.3);
+    border-radius: 8px;
+    color: white;
+    transition: all 0.3s $animation-curve;
+
+    &::placeholder {
+      color: rgba(white, 0.4);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $gold;
+      box-shadow: 0 0 15px rgba($gold, 0.2);
+    }
+  }
+
+  .send-btn {
+    padding: 0 2rem;
+    background: linear-gradient(135deg, $gold 0%, darken($gold, 10%) 100%);
+    border: none;
+    border-radius: 8px;
+    color: $black;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s $animation-curve;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(white, 0.2), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s $animation-curve;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba($gold, 0.3);
+
+      &::before {
+        left: 100%;
+      }
+    }
+
+    .send-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+  }
+}
+
+.copyright {
+  margin-top: 4rem;
+  text-align: center;
+  color: rgba(white, 0.5);
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes metallic-shine {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .send-btn {
+    justify-content: center;
+    padding: 1rem 2rem;
+  }
+
+  .footer-brand {
+    .logo {
+      svg {
+        width: 35px;
+        height: 35px;
+      }
+      span {
+        font-size: 1.5rem;
+      }
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+    }
+  }
+}

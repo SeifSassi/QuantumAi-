@@ -1,0 +1,51 @@
+<!-- footer.component.html -->
+<footer class="footer">
+  <div class="footer-grid">
+    <!-- Brand Section -->
+    <div class="footer-brand">
+      <div class="logo">
+        <svg width="40" height="40">
+          <image xlink:href="/assets/images/Q.png" width="100%" height="100%"/>
+        </svg>
+        <span>QuantumAI</span>
+      </div>
+      <p class="tagline">Pushing the boundaries of intelligent systems</p>
+      <div class="social-links">
+        <a *ngFor="let social of socials" [href]="social.link" class="social-icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="social.iconPath"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="footer-links">
+      <div class="link-group" *ngFor="let group of linkGroups">
+        <h4 class="group-title">{{group.title}}</h4>
+        <a *ngFor="let link of group.links" [routerLink]="link.path" class="footer-link">
+          {{link.label}}
+        </a>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="newsletter-section">
+      <h4 class="newsletter-title">Stay Updated</h4>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email" class="newsletter-input">
+        <button class="send-btn">
+          <span>Subscribe</span>
+          <svg viewBox="0 0 24 24" class="send-icon">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="copyright">
+    © 2023 QuantumAI. All rights reserved.
+  </div>
+</footer>
