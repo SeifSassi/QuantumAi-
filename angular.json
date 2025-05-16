@@ -28,6 +28,9 @@
               "src/assets"
             ],
             "styles": ["src/styles.scss"],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles"]
+            },
             "scripts": [],
             "ssr": false
           },
@@ -86,7 +89,8 @@
               "src/favicon.ico",
               "src/assets"
             ],
-            "styles": ["src/styles.scss"],
+            "styles": ["src/styles.scss",
+              "node_modules/animate.css/animate.min.css"],
             "scripts": []
           }
         }

@@ -1,0 +1,288 @@
+@use 'variables' as *;
+
+.contact-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+ // background: linear-gradient(135deg, darken($black, 5%), $black);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-container {
+  //background: rgba($black, 0.95);
+  padding: 3rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 12px $gold;
+  animation: card-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+
+    animation: metallic-shine 6s linear infinite;
+    z-index: 1;
+  }
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+
+  .envelope-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 2rem;
+
+    .envelope {
+      width: 80px;
+      height: 80px;
+      filter: drop-shadow(0 4px 12px rgba($gold, 0.2));
+
+      .envelope-front {
+        fill: $gold;
+        opacity: 0.9;
+        transform-origin: bottom;
+        animation: envelope-float 3s ease-in-out infinite;
+      }
+
+      .envelope-back {
+        fill: darken($gold, 15%);
+        opacity: 0.8;
+      }
+    }
+
+    .envelope-shine {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle at 50% 50%,
+        rgba($gold, 0.3) 0%,
+        transparent 60%);
+      transform: translate(-50%, -50%);
+      animation: envelope-shine 4s linear infinite;
+    }
+  }
+
+  h2 {
+    color: $gold;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 2.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.8rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    transform: translateY(20px);
+    opacity: 0;
+    animation: text-reveal 0.6s 0.3s ease-out forwards;
+  }
+
+  p {
+    color: rgba(255,255,255,0.8);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: text-reveal 0.6s 0.4s ease-out forwards;
+  }
+}
+
+.contact-form {
+  position: relative;
+  z-index: 2;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 2rem;
+  align-items: center;
+
+  input, textarea {
+    width: 95%;
+    padding: 1rem;
+    background: rgba($black, 0.4);
+    border: none;
+    border-bottom: 2px solid rgba($gold, 0.3);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: all 0.4s $animation-curve;
+
+    &:focus {
+      outline: none;
+      //border-bottom-color: $gold;
+      background: rgba($black, 0.6);
+
+      + label {
+        transform: translateY(-28px) scale(0.85);
+        color: $gold;
+      }
+
+      ~ .underline {
+        width: 100%;
+      }
+
+      ~ .particle-effect {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    &:valid + label {
+      transform: translateY(-40px) scale(0.9);
+    }
+  }
+
+  label {
+    position: absolute;
+    left: 1.2rem;
+    top: 1.2rem;
+    color: rgba(255,255,255,0.7);
+    pointer-events: none;
+    transition: all 0.4s $animation-curve;
+    font-size: 0.95rem;
+  }
+
+  .underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $gold, lighten($gold, 10%));
+    transition: width 0.6s $animation-curve;
+  }
+
+  .particle-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s $animation-curve;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      //border: 2px solid rgba($gold, 0.1);
+      border-radius: 10px;
+    }
+  }
+}
+
+.textarea-group {
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  label {
+    top: 1rem;
+  }
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1.4rem;
+  background: linear-gradient(135deg,
+    rgba($gold, 0.9) 0%,
+    rgba(darken($gold, 8%), 0.9) 100%);
+  border: none;
+  border-radius: 8px;
+  color: $black;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s $animation-curve;
+
+  span {
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255,255,255,0.2),
+      transparent);
+    opacity: 0;
+    transition: opacity 0.4s $animation-curve;
+  }
+
+  .btn-particles {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 0%,
+      rgba(255,255,255,0.3) 0%,
+      transparent 70%);
+    transition: opacity 0.4s $animation-curve;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($gold, 0.2);
+
+    .btn-overlay {
+      opacity: 1;
+    }
+
+    .btn-particles {
+      opacity: 0.4;
+    }
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes envelope-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes envelope-shine {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg); }
+  20% { opacity: 0.4; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes text-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+// Reuse animations from signup component

@@ -1,0 +1,337 @@
+
+// login.component.scss
+@use 'variables' as *;
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 10vh;
+  background: $black;
+  padding: 2rem;
+}
+
+.login-container {
+  background: $black;
+  padding: 2.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  overflow: hidden;
+  //box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: card-enter 0.6s ease-out;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba($black, 0.1), transparent);
+    animation: metallic-shine 8s linear infinite;
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+
+  .logo {
+    width: 50px;
+    height: 50px;
+    fill: $gold;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 8px rgba($gold, 0.2));
+  }
+
+  h2 {
+    color: $gold;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+
+  input {
+    width: 92%;
+    padding: 1rem;
+    background: rgba($black, 0.4);
+    border: none;
+    border-bottom: 2px solid rgba($gold, 0.3);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-bottom-color: $gold;
+
+      + label {
+        transform: translateY(-26px) scale(0.9);
+        color: $gold;
+      }
+
+      ~ .underline {
+        width: 100%;
+      }
+    }
+
+    &:valid + label {
+      transform: translateY(-24px) scale(0.9);
+    }
+  }
+
+  label {
+    opacity: 80%;
+    position: absolute;
+    left: 1rem;
+    top: 10%;
+    transform: translateY(-10%);
+    color: rgba(255,255,255,0.6);
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  .underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $gold;
+    transition: all 0.4s ease;
+  }
+}
+
+.options-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+
+  .remember-me {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid $gold;
+      border-radius: 3px;
+      background: transparent;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:checked {
+        background: $gold;
+      }
+
+      &:checked::after {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 1px;
+        width: 4px;
+        height: 8px;
+        border: solid $black;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+
+      &:hover {
+        box-shadow: 0 0 8px rgba($gold, 0.3);
+      }
+    }
+  }
+
+  .forgot-password {
+    color: rgba($gold, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $gold;
+    }
+  }
+}
+
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba($gold, 0.9), rgba(darken($gold, 10%), 0.9));
+  border: none;
+  border-radius: 8px;
+  color: $black;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+
+  .btn-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+
+    .btn-overlay {
+      opacity: 1;
+    }
+  }
+}
+
+.social-auth {
+  margin: 2rem 0;
+
+  .divider {
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    position: relative;
+    margin: 1.5rem 0;
+
+    span {
+      background: $dark-grey;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba($gold, 0.2);
+    }
+  }
+
+  .social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba($gold, 0.3);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      fill: rgba(255,255,255,0.8);
+
+      transition: all 0.3s ease;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    &:hover {
+      border-color: $gold;
+      background: rgba($gold, 0.1);
+      transform: translateY(-2px);
+
+      svg {
+        fill: $gold;
+        transform: scale(1.1);
+        filter: drop-shadow(0 4px 8px rgba($gold, 0.3));
+        animation: icon-float 1.2s ease infinite;
+      }
+    }
+  }
+}
+
+.signup-link {
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+
+  a {
+    color: $gold;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+    position: relative;
+    padding-bottom: 2px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: $gold;
+      transition: width 0.4s $animation-curve;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+
+    &:hover {
+      opacity: 0.8;
+      color: lighten($gold, 10%);
+      text-shadow: 0 0 12px rgba($gold, 0.3);
+    }
+  }
+}
+@keyframes check-pop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes link-glow {
+  from { text-shadow: 0 0 0 rgba($gold, 0); }
+  to { text-shadow: 0 0 8px rgba($gold, 0.3); }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes metallic-shine {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
