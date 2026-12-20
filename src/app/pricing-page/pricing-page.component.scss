@@ -1,0 +1,441 @@
+// pricing.component.scss
+@use 'variables' as *;
+
+.pricing-container {
+  padding: 4rem 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pricing-header {
+  //text-align: center;
+  margin-bottom: 6rem;
+}
+
+.pricing-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 3.5rem;
+  color: $gold;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 30px rgba($gold, 0.2);
+  letter-spacing: -0.05em;
+}
+
+.pricing-subtitle {
+  color: rgba(255,255,255,0.8);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+}
+
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 0 auto 6rem;
+  max-width: 1200px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+}
+
+.pricing-card {
+  background: lighten($black, 3%);
+  border-radius: 20px;
+  border: 2px solid rgba($gold, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s $animation-curve;
+  min-height: 580px;
+  display: flex;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, rgba($gold, 0.05), transparent);
+    animation: metallic-shine 8s linear infinite;
+    opacity: 0.5;
+  }
+
+  &.pro {
+    border: 2px solid rgba($gold, 0.3);
+    background: linear-gradient(145deg, lighten($black, 5%) 0%, $black 100%);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent, rgba($gold, 0.1), transparent);
+      animation: border-stream 4s linear infinite;
+      opacity: 0.3;
+    }
+  }
+
+  &.business {
+    background: linear-gradient(145deg, $black 0%, lighten($black, 8%) 100%);
+    border: 2px solid rgba($gold, 0.5);
+  }
+}
+
+.card-content {
+  padding: 2.5rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-header {
+  margin-bottom: 2rem;
+}
+
+.plan-title {
+  font-size: 1.75rem;
+  color: $gold;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.03em;
+}
+
+.period {
+  color: rgba(255,255,255,0.6);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+}
+
+.feature-group {
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.feature-header {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    padding: 0.75rem 0;
+    color: rgba(255,255,255,0.8);
+    border-bottom: 2px solid rgba($gold, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.feature-with-help {
+  position: relative;
+
+  .help-icon {
+    background: rgba($gold, 0.1);
+    border: 1px solid rgba($gold, 0.3);
+    color: $gold;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+
+    &:hover {
+      background: rgba($gold, 0.2);
+    }
+  }
+}
+
+.button-container {
+  margin-top: auto;
+}
+
+.pricing-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: linear-gradient(135deg, rgba($gold, 0.15), rgba($gold, 0.05));
+  border: 1px solid rgba($gold, 0.3);
+  color: $gold;
+  border-radius: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 0.3s $animation-curve;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, rgba($gold, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba($gold, 0.15);
+    color: white;
+
+
+    &::before {
+      opacity: 0.3;
+    }
+  }
+
+  &.download {
+    background: linear-gradient(135deg, rgba($gold, 0.9), darken($gold, 8%));
+    color: $black;
+    border: none;
+
+    &:hover {
+      background: linear-gradient(135deg, lighten($gold, 5%), $gold);
+    }
+  }
+}
+
+.windows-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.pricing-footer {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.contact-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  //background: rgba($gold, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba($gold, 0.1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, rgba($gold, 0.05), transparent);
+    animation: metallic-shine 8s linear infinite;
+    opacity: 0.3;
+  }
+}
+
+.contact-text {
+  color: rgba(255,255,255,0.8);
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-btn {
+  position: relative;
+  background: none;
+  border: 1px solid rgba($gold, 0.3);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s $animation-curve;
+  overflow: hidden;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, rgba($gold, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba($gold, 0.1);
+    background: rgba($gold, 0.05);
+    color: gold;
+
+    &::before {
+      opacity: 0.3;
+    }
+  }
+}
+
+@keyframes metallic-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes border-stream {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+// faq section
+
+
+.faq-container {
+  padding: 4rem 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.faq-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 2rem auto;
+  }
+}
+
+.faq-card {
+  background: $black;
+  border: 1px solid rgba($gold, 0.15);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s $animation-curve;
+  cursor: pointer;
+  min-height: 220px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    //background: linear-gradient(45deg, transparent, rgba($gold, 0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba($gold, 0.3);
+    box-shadow: 0 10px 30px rgba($gold, 0.1);
+
+    &::before {
+      opacity: 0.3;
+    }
+
+    .faq-question {
+      color: lighten($gold, 5%);
+    }
+  }
+}
+
+.faq-content {
+  position: relative;
+  z-index: 1;
+}
+
+.faq-question {
+  color: $gold;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  transition: color 0.3s ease;
+  letter-spacing: 0.03em;
+}
+
+.faq-answer {
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+// Add specific styling for links in answers
+.faq-answer a {
+  color: $gold;
+  text-decoration: none;
+  border-bottom: 1px solid rgba($gold, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: lighten($gold, 10%);
+    border-bottom-color: $gold;
+  }
+}
+
+// Add this for the "Contact Us" links section at the bottom
+.contact-links {
+  margin-top: 4rem;
+  text-align: start;
+  padding: 0.6rem;
+  //border-top: 1px solid rgba($gold, 0.1);
+
+  a {
+    color: $gold;
+    text-decoration: none;
+    margin: 0 1.5rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: $gold;
+      transition: width 0.3s ease;
+    }
+
+    &:hover {
+      background: rgba($gold, 0.05);
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}

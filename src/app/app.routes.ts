@@ -3,6 +3,7 @@ import { LoginPageComponent } from './login-page/login-page.component';
 import { HomeBodyComponent } from './home-body/home-body.component';
 import { SignupPageComponent } from './signup-page/signup-page.component';
 import { ContactPageComponent } from './contact-page/contact-page.component';
+import { PricingPageComponent } from './pricing-page/pricing-page.component';
 
 export const routes: Routes = [
   {
@@ -19,5 +20,10 @@ export const routes: Routes = [
   },
   {
     path: 'contact',
-    component: ContactPageComponent }
+    component: ContactPageComponent
+  },
+  {
+    path: 'pricing',
+    component: PricingPageComponent
+  }
 ];
