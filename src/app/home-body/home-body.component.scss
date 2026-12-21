@@ -1,4 +1,4 @@
-$gold: #D4AF37;
+$gold: #b69a62;
 $dark-grey: #1a1a1a;
 $black: #0a0a0a;
 $animation-curve: cubic-bezier(0.4, 0, 0.2, 1);
@@ -904,4 +904,45 @@ $animation-curve: cubic-bezier(0.4, 0, 0.2, 1);
   .cta-title {
     font-size: 3.5rem;
   }
+}
+
+/* Matte gold accents and restrained motion */
+.features-card {
+  animation: none;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($gold, .65);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .45), 0 0 24px rgba($gold, .14);
+  }
+  .card-media {
+    height: auto;
+    opacity: 1;
+    animation: none;
+  }
+}
+.download-btn {
+  &:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba($gold, .24); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .autoplay-video, .card-media, .hero-subtitle, .features-subtitle-group,
+  .features-cards-container, .logo-img { opacity: 1; }
+}
+
+.hero-title, .features-title {
+  color: #c3a66c;
+  background: linear-gradient(110deg, #ad8e53 10%, #d8c28c 43%, #c3a66c 65%, #ad8e53 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: none;
+}
+.download-btn.windows {
+  background: linear-gradient(120deg, #a98b51, #d1b982 48%, #b69a62 72%, #a98b51);
 }

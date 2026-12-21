@@ -1,0 +1,14 @@
+<main class="showcase">
+  <p class="eyebrow">NEXTWAVEAI / FEATURES</p>
+  <h1>Explore the editor</h1>
+  <p class="intro">Discover the ideas behind your AI-assisted workspace.</p>
+  <div class="tabs" aria-label="Explore features">
+    <button *ngFor="let feature of features; let i = index" (click)="selected = i" [attr.aria-pressed]="selected === i">{{ feature.title }}</button>
+  </div>
+  <section class="panel" aria-live="polite">
+    <h2>{{ features[selected].title }}</h2>
+    <p>{{ features[selected].description }}</p>
+    <div class="example">“{{ features[selected].example }}”</div>
+  </section>
+  <a routerLink="/pricing">Explore pricing →</a>
+</main>

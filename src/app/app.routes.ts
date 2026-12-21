@@ -1,3 +1,5 @@
+import { DownloadsPageComponent } from './downloads-page/downloads-page.component';
+import { FeaturesPageComponent } from './features-page/features-page.component';
 import { Routes } from '@angular/router';
 import { LoginPageComponent } from './login-page/login-page.component';
 import { HomeBodyComponent } from './home-body/home-body.component';
@@ -6,6 +8,8 @@ import { ContactPageComponent } from './contact-page/contact-page.component';
 import { PricingPageComponent } from './pricing-page/pricing-page.component';
 
 export const routes: Routes = [
+  { path: 'downloads', component: DownloadsPageComponent },
+  { path: 'features', component: FeaturesPageComponent },
   {
     path: '',
     component: HomeBodyComponent
@@ -27,3 +31,5 @@ export const routes: Routes = [
     component: PricingPageComponent
   }
 ];
+
+

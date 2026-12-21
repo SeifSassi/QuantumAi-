@@ -1,0 +1,25 @@
+$gold: #b69a62;
+.showcase { max-width: 1000px; margin: auto; padding: 5rem 6%; color: #eee; }
+.eyebrow { color: $gold; letter-spacing: .18em; font-size: .8rem; }
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: $gold; margin: .5rem 0; }
+.intro, .panel p { color: #ccc; line-height: 1.6; }
+.tabs { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0; }
+button, a { color: $gold; }
+button { background: #171614; border: 1px solid #574a32; border-radius: 10px; padding: .9rem 1.2rem; cursor: pointer; transition: background .25s, transform .25s, box-shadow .25s; }
+button:hover, button[aria-pressed="true"] { background: #30291c; box-shadow: 0 0 22px #b69a6233; transform: translateY(-2px); }
+.panel { background: linear-gradient(135deg, #211e18, #101010); border: 1px solid #574a32; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 18px; margin-bottom: 2rem; }
+.example { padding: 1.3rem; background: #0a0a0a; border-left: 3px solid $gold; border-radius: 6px; font-family: monospace; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2 { font-family: system-ui, sans-serif; letter-spacing: -.045em; line-height: 1.12; }
+h1 {
+  background: linear-gradient(110deg, #ad8e53, #d8c28c 45%, #b69a62);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.intro { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 42rem; }
+.panel h2 { color: #d1b982; font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.panel p, .example { font-size: 1.05rem; line-height: 1.65; }
+button:focus-visible, a:focus-visible { outline: 2px solid #d1b982; outline-offset: 4px; }
